@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 })
 
 const SITE_URL = 'https://slobtuinen.nl/'
-const SITE_TITLE = 'Hovenier Leerdam | Slob Tuinen: Grond, Groen & Straat'
+const SITE_TITLE = 'Slob Tuinen | Hovenier Leerdam: Grond, Groen & Straat'
 const SITE_DESCRIPTION =
   'Slob Tuinen, hovenier in Leerdam: tuinaanleg, bestrating, beschoeiing, grondverzet en groenvoorziening. Vakwerk van Martin Slob, in eigen beheer.'
 
