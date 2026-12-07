@@ -6,3 +6,4 @@ dist/
 .seo/out/
 shots/
 public/images/w/
+.indexnow-state.json

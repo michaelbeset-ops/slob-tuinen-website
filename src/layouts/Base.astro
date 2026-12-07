@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import geistWoff2 from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import CookieBanner from '../components/CookieBanner.astro';
-import { SERVICES } from '../data/slob';
+import { isIgnored } from '../lib/site';
+import { businessNode, websiteNode, webPageNode, SITE_ROOT } from '../lib/schema';
 
-export const SITE_URL = 'https://slobtuinen.nl/';
+export const SITE_URL = SITE_ROOT;
 export const SITE_TITLE = 'Slob Tuinen | Hovenier Leerdam: Grond, Groen & Straat';
 export const SITE_DESCRIPTION =
   'Slob Tuinen, hovenier in Leerdam: tuinaanleg, bestrating, beschoeiing, grondverzet en groenvoorziening. Vakwerk van Martin Slob, in eigen beheer.';
@@ -25,6 +26,8 @@ interface Props {
   ogImageAlt?: string;
   noindex?: boolean;
   schema?: Record<string, unknown>[];
+  /** schema.org-type van de pagina: WebPage, AboutPage, CollectionPage, ... */
+  pageType?: string;
   bodyClass?: string;
 }
 
@@ -38,54 +41,20 @@ const {
   ogImageAlt = 'Moderne tuin aangelegd door Slob Tuinen',
   noindex = false,
   schema = [],
+  pageType,
 } = Astro.props;
+const isNoindex = noindex || isIgnored(Astro.url.pathname);
 
 const canonical = path === undefined ? undefined : path === '/' ? 'https://slobtuinen.nl' : `https://slobtuinen.nl${path}`;
 const ogImageUrl = new URL(ogImage, SITE_URL).href;
 
-/**
- * Structured data voor lokale vindbaarheid in Google. Landscaper is geen
- * schema.org-type, daarom HomeAndConstructionBusiness (een LocalBusiness).
- * Reviews staan zichtbaar op de pagina en bewust niet als aggregateRating in
- * de schema: Google toont geen sterren voor reviews op het eigen bedrijf.
- */
-const JSON_LD = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'HomeAndConstructionBusiness',
-      '@id': `${SITE_URL}#bedrijf`,
-      name: 'Slob Tuinen',
-      alternateName: ['Slobtuinen', 'Slobtuinen.nl', 'Slob Tuinen Leerdam'],
-      description: SITE_DESCRIPTION,
-      url: SITE_URL,
-      image: `${SITE_URL}og-image.jpg`,
-      logo: `${SITE_URL}logo.png`,
-      telephone: '+31628864744',
-      email: 'slobdienstverlening@gmail.com',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Recht van Ter Leede 28a',
-        postalCode: '4143 LP',
-        addressLocality: 'Leerdam',
-        addressCountry: 'NL',
-      },
-      areaServed: ['Leerdam', 'Vijfheerenlanden', 'Gorinchem', 'Vianen', 'Betuwe'],
-      founder: { '@type': 'Person', name: 'Martin Slob' },
-      knowsAbout: SERVICES.map((s) => s.title),
-      sameAs: ['https://www.instagram.com/slob_tuinen/'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}#website`,
-      name: 'Slob Tuinen',
-      alternateName: 'Slobtuinen',
-      url: SITE_URL,
-      inLanguage: 'nl-NL',
-      publisher: { '@id': `${SITE_URL}#bedrijf` },
-    },
-  ],
-};
+// Structured data uit seo.config.json (src/lib/schema.ts): bedrijf + website + deze pagina.
+const graph = [
+  businessNode(),
+  websiteNode(),
+  ...(canonical && !isNoindex ? [webPageNode({ url: canonical, title, description, type: pageType, image: ogImageUrl })] : []),
+];
+const JSON_LD = { '@context': 'https://schema.org', '@graph': graph };
 const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -99,7 +68,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={isNoindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="keywords" content={keywords.join(',')} />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta name="google-site-verification" content="2NMPHyKD_o53AwpslojKBRuqIhYZr4na_z4Ffiw4AR4" />
