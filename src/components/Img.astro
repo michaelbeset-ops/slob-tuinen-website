@@ -1,0 +1,34 @@
+---
+// <img> met srcset uit scripts/beeldvarianten.mjs. src blijft het origineel.
+// width/height komen uit de foto zelf (tegen verschuivende opmaak); de
+// classes bepalen zoals altijd de weergave.
+import beelden from '../data/beelden.json';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
+}
+const { src, alt, sizes, class: className, loading, fetchpriority, width, height } = Astro.props;
+const info = (beelden as Record<string, { width: number; height: number; variants: number[] }>)[src];
+const srcset = info && info.variants.length
+  ? [...info.variants.map((w) => `${src.replace(/^\/images\//, '/images/w/').replace(/\.webp$/, `-${w}.webp`)} ${w}w`), `${src} ${info.width}w`].join(', ')
+  : undefined;
+---
+<img
+  src={src}
+  srcset={srcset}
+  sizes={srcset ? sizes : undefined}
+  alt={alt}
+  width={width ?? info?.width}
+  height={height ?? info?.height}
+  loading={loading}
+  fetchpriority={fetchpriority}
+  decoding="async"
+  class={className}
+/>

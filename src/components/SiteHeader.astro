@@ -1,0 +1,49 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import MobileMenu from './MobileMenu.astro';
+import MenuButton from './MenuButton.astro';
+import { WHATSAPP_URL } from '../data/slob';
+
+const pathname = Astro.url.pathname.replace(/\.html$/, '');
+const PAGE_NAV = [
+  { label: 'Diensten', href: '/#diensten', match: null },
+  { label: 'Projecten', href: '/#projecten', match: null },
+  { label: 'Over Ons', href: '/over-ons', match: '/over-ons' },
+  { label: 'Reviews', href: '/#reviews', match: null },
+  { label: 'Contact', href: '/#contact', match: null },
+].map((l) => ({ ...l, active: !!l.match && pathname === l.match }));
+---
+<header class="sticky top-0 z-50 border-b border-white/10 bg-foreground">
+  <nav class="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-12">
+    <a href="/" class="shrink-0" aria-label="Slob Tuinen, naar home">
+      <img src="/logo.png" alt="Slob Tuinen logo" class="h-10 w-48 object-contain object-left md:h-12 md:w-56" />
+    </a>
+
+    <div class="hidden items-center gap-10 lg:flex">
+      {PAGE_NAV.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={['text-sm font-medium uppercase tracking-wide transition-colors hover:text-white', link.active ? 'text-forest' : 'text-white/80']}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-2 rounded-none bg-forest px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-forest-dark sm:px-5 sm:py-3"
+      >
+        <WhatsAppIcon class="size-4" />
+        <span class="hidden sm:inline">WhatsApp</span>
+      </a>
+      <MenuButton target="menu-page" aria={false} class="flex size-11 items-center justify-center rounded-none border border-white/40 text-white lg:hidden" />
+    </div>
+  </nav>
+
+  <MobileMenu id="menu-page" links={PAGE_NAV} logoClass="h-11 w-52 object-contain object-left" />
+</header>

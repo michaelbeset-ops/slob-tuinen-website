@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import StickyNav from '../components/StickyNav.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import About from '../components/About.astro';
+import TeamTeaser from '../components/TeamTeaser.astro';
+import Reviews from '../components/Reviews.astro';
+import Contact from '../components/Contact.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+---
+<Base path="/">
+  <main id="hoofdinhoud" tabindex="-1" class="bg-background">
+    <StickyNav />
+    <Hero />
+    <Services />
+    <Projects />
+    <About />
+    <TeamTeaser />
+    <Reviews />
+    <Contact />
+    <WhatsAppFloat />
+  </main>
+</Base>
