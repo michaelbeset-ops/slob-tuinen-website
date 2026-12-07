@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import geistWoff2 from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import CookieBanner from '../components/CookieBanner.astro';
-import { isIgnored } from '../lib/site';
 import { businessNode, websiteNode, webPageNode, SITE_ROOT } from '../lib/schema';
 
 export const SITE_URL = SITE_ROOT;
@@ -43,7 +42,8 @@ const {
   schema = [],
   pageType,
 } = Astro.props;
-const isNoindex = noindex || isIgnored(Astro.url.pathname);
+// ignorePaths uit seo.config.json wordt hier bewust niet toegepast: live zijn die pagina's indexeerbaar.
+const isNoindex = noindex;
 
 const canonical = path === undefined ? undefined : path === '/' ? 'https://slobtuinen.nl' : `https://slobtuinen.nl${path}`;
 const ogImageUrl = new URL(ogImage, SITE_URL).href;

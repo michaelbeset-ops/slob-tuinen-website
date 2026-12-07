@@ -26,9 +26,3 @@ export function absUrl(path = '/'): string {
   if (p.length > 1) p = p.replace(/\/+$/, '');
   return (p === '/' ? siteUrl : siteUrl + p) + m[2];
 }
-
-/** Staat dit pad in ignorePaths (= noindex en niet in de sitemap)? */
-export function isIgnored(pathname: string): boolean {
-  const p = pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-  return (seo.ignorePaths as string[]).some((i) => (i.replace(/\/+$/, '') || '/') === p);
-}
