@@ -204,7 +204,7 @@ export const SERVICES: Service[] = [
     summary:
       "Beschoeiing plaatsen of vervangen in Leerdam, de Vijfheerenlanden en de Betuwe. Wij leggen stevige oeverbeschoeiing aan in hardhout, kunststof of composiet, waterpas, op maat en met een verankering die jarenlang meegaat.",
     metaDescription:
-      "Beschoeiing plaatsen of vervangen in Leerdam en de Vijfheerenlanden. Oeverbeschoeiing in hardhout, kunststof of composiet, waterpas en stevig verankerd.",
+      "Beschoeiing plaatsen of rotte beschoeiing vervangen in Leerdam, Gorinchem en de Vijfheerenlanden. In hardhout, kunststof of composiet, stevig verankerd.",
     paragraphs: [
       "Een goede beschoeiing houdt uw oever op zijn plek en geeft de overgang tussen land en water een strakke, nette rand. In een waterrijk gebied als de Vijfheerenlanden, de Alblasserwaard en het Rivierenland is oeverbeschoeiing geen luxe maar noodzaak: zonder stevige walbeschoeiing kalft de kant af, zakt uw grond weg en loopt de sloot dicht.",
       "Wij plaatsen beschoeiing in hardhout, kunststof (bijvoorbeeld een kunststof damwand) of composiet, afhankelijk van uw situatie, budget en gewenste uitstraling. Hardhout heeft een natuurlijke look en gaat zo'n 20 tot 25 jaar mee; kunststof en composiet zijn onderhoudsvrij en gaan vaak 30 jaar of langer mee. Elke beschoeiing komt waterpas en op maat te staan, met stevige palen en een verankering die de druk van grond en water blijvend opvangt.",
