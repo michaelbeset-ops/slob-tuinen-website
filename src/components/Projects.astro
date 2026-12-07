@@ -1,0 +1,99 @@
+---
+import Img from './Img.astro';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { PROJECTS } from '../data/slob';
+
+const dot = "relative h-1 rounded-none transition-all duration-300 before:absolute before:left-1/2 before:top-1/2 before:size-11 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']";
+const on = 'w-10 bg-forest';
+const off = 'w-5 bg-white/25 hover:bg-white/50';
+const arrow = 'flex size-12 items-center justify-center border border-white/30 text-white transition-colors hover:border-forest hover:bg-forest disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/30 disabled:hover:bg-transparent';
+const card = 'group w-[85%] shrink-0 snap-start sm:w-[60%] lg:w-[42%]';
+---
+<section id="projecten" class="bg-foreground py-20 text-white md:py-32" data-carousel>
+  <div class="mx-auto max-w-[1600px] px-6 md:px-12">
+    <div class="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-forest">
+          Projecten
+        </p>
+        <h2 class="max-w-3xl text-balance font-black uppercase leading-[0.9] tracking-tighter text-[clamp(2.25rem,6vw,5rem)]">
+          Werk dat blijft
+        </h2>
+      </div>
+      <div class="hidden items-center gap-3 md:flex">
+        <button type="button" data-prev disabled class={arrow} aria-label="Vorig project">
+          <ArrowLeft class="size-5" />
+        </button>
+        <button type="button" data-next class={arrow} aria-label="Volgend project">
+          <ArrowRight class="size-5" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Swipe-hint (mobiel) -->
+    <div class="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-white/60 md:hidden">
+      <ArrowLeft class="size-3.5" />
+      <span>Swipe voor meer werk</span>
+      <ArrowRight class="size-3.5" />
+    </div>
+  </div>
+
+  <div
+    data-track
+    class="flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:gap-8 md:px-12 [&::-webkit-scrollbar]:hidden"
+  >
+    {PROJECTS.map((project) => {
+      const Tag = project.slug ? 'a' : 'figure';
+      const linkProps = project.slug
+        ? { href: `/projecten/${project.slug}`, 'aria-label': `Bekijk project: ${project.title} in ${project.location}` }
+        : {};
+      return (
+        <Tag class={card} {...linkProps}>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <Img
+              src={project.image || '/placeholder.svg'}
+              sizes="(min-width: 1024px) 42vw, (min-width: 640px) 60vw, 85vw"
+              alt={`${project.title} in ${project.location}`}
+              loading="lazy"
+              class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            {project.slug && (
+              <>
+                <div class="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+                <span class="absolute right-4 top-4 flex size-11 items-center justify-center rounded-none bg-forest text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
+                  <ArrowUpRight class="size-5" />
+                </span>
+                <span class="absolute bottom-4 left-4 bg-forest px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  Bekijk project
+                </span>
+              </>
+            )}
+          </div>
+          <figcaption class="mt-5 flex items-baseline justify-between gap-4 border-t border-white/15 pt-4">
+            <span class="font-black uppercase tracking-tighter text-[clamp(1.25rem,2.2vw,1.875rem)]">
+              {project.title}
+            </span>
+            <span class="shrink-0 text-sm font-medium uppercase tracking-wide text-forest">
+              {project.location}
+            </span>
+          </figcaption>
+        </Tag>
+      );
+    })}
+  </div>
+
+  <div class="mx-auto mt-8 flex max-w-[1600px] items-center gap-2 px-6 md:px-12">
+    {PROJECTS.map((_, i) => (
+      <button
+        type="button"
+        data-dot={i}
+        data-on={on}
+        data-off={off}
+        aria-label={`Ga naar project ${i + 1}`}
+        class={`${dot} ${i === 0 ? on : off}`}
+      ></button>
+    ))}
+  </div>
+</section>

@@ -15,8 +15,13 @@
     "slobtuinen"
   ],
   "business": {
-    "schemaType": "Landscaper",
+    "schemaType": "HomeAndConstructionBusiness",
     "name": "Slob Tuinen",
+    "alternateName": [
+      "Slobtuinen",
+      "Slobtuinen.nl",
+      "Slob Tuinen Leerdam"
+    ],
     "legalName": "",
     "description": "Slob Tuinen is een hovenier uit Leerdam voor tuinaanleg, straatwerk, beschoeiingswerk, grondverzet, grondwerk en groenvoorziening in de Vijfheerenlanden en omgeving.",
     "kvk": "97104078",
@@ -54,7 +59,16 @@
     ],
     "logo": "/logo.png",
     "image": "/og-image.jpg",
-    "extra": {}
+    "extra": {
+      "description": "Slob Tuinen, hovenier in Leerdam: tuinaanleg, bestrating, beschoeiing, grondverzet en groenvoorziening. Vakwerk van Martin Slob, in eigen beheer.",
+      "areaServed": [
+        "Leerdam",
+        "Vijfheerenlanden",
+        "Gorinchem",
+        "Vianen",
+        "Betuwe"
+      ]
+    }
   },
   "services": [
     {

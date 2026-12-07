@@ -1,0 +1,11 @@
+---
+import Star from '@lucide/astro/icons/star';
+interface Props { count: number; size?: 'sm' | 'md' | 'lg' }
+const { count, size = 'md' } = Astro.props;
+const sz = size === 'lg' ? 'size-6' : size === 'sm' ? 'size-3.5' : 'size-4';
+---
+<div class="flex gap-0.5" role="img" aria-label={`${count} van 5 sterren`}>
+  {Array.from({ length: 5 }).map((_, i) => (
+    <Star class={`${sz} ${i < count ? 'fill-[#fbbc05] text-[#fbbc05]' : 'text-border'}`} />
+  ))}
+</div>

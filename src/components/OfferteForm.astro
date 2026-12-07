@@ -1,0 +1,164 @@
+---
+// Offerteformulier. Statische site zonder backend: de aanvraag gaat via de
+// mailclient van de bezoeker (of via WhatsApp). Een dienst kan vooraf
+// gekozen worden met ?dienst=<id> in de URL.
+import Check from '@lucide/astro/icons/check';
+import Send from '@lucide/astro/icons/send';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { EMAIL, SERVICES, WHATSAPP_URL } from '../data/slob';
+
+const DIENSTEN = [...SERVICES.map((s) => s.title), 'Anders'];
+const services = SERVICES.map((s) => ({ id: s.id, title: s.title }));
+const field =
+  'w-full rounded-none border border-border bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors focus:border-forest';
+const label = 'mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground';
+const chip = 'flex items-center justify-between gap-2 border p-4 text-left text-sm font-bold uppercase tracking-wide transition-colors';
+const chipOn = 'border-forest bg-forest text-white';
+const chipOff = 'border-border bg-card text-foreground hover:border-forest hover:text-forest';
+---
+<form
+  data-offerte
+  data-email={EMAIL}
+  data-whatsapp={WHATSAPP_URL}
+  data-services={JSON.stringify(services)}
+  class="flex flex-col gap-10"
+>
+  <fieldset>
+    <legend class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-forest">
+      1. Om welke dienst gaat het?
+    </legend>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {DIENSTEN.map((d) => (
+        <button type="button" data-dienst={d} data-on={chipOn} data-off={chipOff} aria-pressed="false" class={`${chip} ${chipOff}`}>
+          {d}
+          <Check class="hidden size-4 shrink-0" data-check />
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-4" data-anders hidden>
+      <label for="anders" class={label}>Welke dienst / werkzaamheden?</label>
+      <input id="anders" type="text" placeholder="Bijv. sloopwerk, kraanverhuur, drainage…" class={field} disabled />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-forest">2. Uw gegevens</legend>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="naam" class={label}>Naam *</label>
+        <input id="naam" type="text" required autocomplete="name" placeholder="Uw naam" class={field} />
+      </div>
+      <div>
+        <label for="email" class={label}>E-mailadres *</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="naam@voorbeeld.nl" class={field} />
+      </div>
+      <div>
+        <label for="telefoon" class={label}>Telefoon</label>
+        <input id="telefoon" type="tel" autocomplete="tel" placeholder="06 12345678" class={field} />
+      </div>
+      <div>
+        <label for="plaats" class={label}>Plaats</label>
+        <input id="plaats" type="text" autocomplete="address-level2" placeholder="Bijv. Leerdam" class={field} />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-forest">3. Vertel over uw project</legend>
+    <label for="bericht" class={label}>Omschrijving *</label>
+    <textarea
+      id="bericht"
+      required
+      rows="5"
+      placeholder="Wat wilt u laten doen? Denk aan afmetingen, wensen en eventueel een gewenste periode."
+      class={`${field} resize-y`}
+    ></textarea>
+  </fieldset>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button
+      type="submit"
+      class="inline-flex items-center justify-center gap-3 rounded-none bg-forest px-8 py-5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-forest-dark"
+    >
+      <Send class="size-5" />
+      Verstuur aanvraag
+    </button>
+    <button
+      type="button"
+      data-naar-whatsapp
+      class="inline-flex items-center justify-center gap-3 rounded-none border border-border px-8 py-5 text-sm font-bold uppercase tracking-wide text-foreground transition-colors hover:border-forest hover:bg-forest hover:text-white"
+    >
+      <WhatsAppIcon class="size-5" />
+      Of stuur via WhatsApp
+    </button>
+  </div>
+
+  <p class="text-sm leading-relaxed text-muted-foreground" role="status" data-verstuurd hidden>
+    Uw mailprogramma is geopend met de aanvraag. Niet gelukt? Mail dan
+    rechtstreeks naar{' '}
+    <a href={`mailto:${EMAIL}`} class="font-semibold text-forest underline">{EMAIL}</a>{' '}
+    of gebruik de WhatsApp-knop.
+  </p>
+
+  <p class="text-xs leading-relaxed text-muted-foreground">
+    * Verplichte velden. Uw aanvraag is vrijblijvend. We nemen zo snel
+    mogelijk contact met u op voor een offerte.
+  </p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-offerte]');
+  if (form) {
+    const services: { id: string; title: string }[] = JSON.parse(form.dataset.services!);
+    const chips = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-dienst]'));
+    const andersWrap = form.querySelector<HTMLElement>('[data-anders]')!;
+    const anders = andersWrap.querySelector<HTMLInputElement>('input')!;
+    const val = (id: string) => (form.querySelector<HTMLInputElement>(`#${id}`)?.value ?? '');
+    let dienst = '';
+
+    const kies = (d: string) => {
+      dienst = d;
+      chips.forEach((c) => {
+        const on = c.dataset.dienst === d;
+        c.classList.remove(...(on ? c.dataset.off! : c.dataset.on!).split(' '));
+        c.classList.add(...(on ? c.dataset.on! : c.dataset.off!).split(' '));
+        c.setAttribute('aria-pressed', String(on));
+        c.querySelector('[data-check]')?.classList.toggle('hidden', !on);
+      });
+      const isAnders = d === 'Anders';
+      andersWrap.hidden = !isAnders;
+      anders.disabled = !isAnders;
+      anders.required = isAnders;
+    };
+    chips.forEach((c) => c.addEventListener('click', () => kies(c.dataset.dienst!)));
+
+    const q = new URLSearchParams(window.location.search).get('dienst');
+    if (q) {
+      const match = services.find((s) => s.id === q.toLowerCase() || s.title.toLowerCase() === q.toLowerCase());
+      if (match) kies(match.title);
+    }
+
+    const gekozen = () => (dienst === 'Anders' ? anders.value.trim() : dienst);
+    const body = () =>
+      `Dienst: ${gekozen() || '-'}\n` +
+      `Naam: ${val('naam')}\n` +
+      `E-mailadres: ${val('email')}\n` +
+      `Telefoon: ${val('telefoon') || '-'}\n` +
+      `Plaats: ${val('plaats') || '-'}\n\n` +
+      `Omschrijving:\n${val('bericht')}`;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const naam = val('naam');
+      const subject = `Offerteaanvraag${gekozen() ? ` – ${gekozen()}` : ''}${naam ? ` (${naam})` : ''}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body())}`;
+      form.querySelector<HTMLElement>('[data-verstuurd]')!.hidden = false;
+    });
+
+    form.querySelector('[data-naar-whatsapp]')?.addEventListener('click', () => {
+      const msg = `Hallo Martin, ik wil graag een offerte aanvragen.\n\n` + body();
+      window.open(`${form.dataset.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>

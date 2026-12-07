@@ -1,0 +1,49 @@
+---
+// Volledig-scherm menu voor mobiel. Wordt geopend door een knop met
+// data-menu-open="<id>" (zie src/scripts/site.ts).
+import X from '@lucide/astro/icons/x';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { WHATSAPP_URL } from '../data/slob';
+
+interface Props {
+  id: string;
+  links: { label: string; href: string; active?: boolean }[];
+  logoClass: string;
+  rounded?: boolean;
+}
+const { id, links, logoClass, rounded = false } = Astro.props;
+---
+<div id={id} hidden data-menu class="fixed inset-0 z-[60] flex flex-col bg-foreground lg:hidden">
+  <div class="flex items-center justify-between px-6 py-6">
+    <img src="/logo.png" alt="Slob Tuinen logo" class={logoClass} />
+    <button
+      type="button"
+      data-menu-close
+      aria-label="Sluit menu"
+      class="flex size-11 items-center justify-center border border-white/40 text-white"
+    >
+      <X class="size-5" />
+    </button>
+  </div>
+  <nav class="flex flex-1 flex-col px-6 pt-2">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        data-menu-link
+        aria-current={link.active ? 'page' : undefined}
+        class:list={['border-b border-white/10 py-5 text-lg font-semibold uppercase tracking-wide', link.active ? 'text-forest' : 'text-white']}
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={['mt-8 flex items-center justify-center gap-2', rounded && 'rounded-none', 'bg-forest px-5 py-4 text-sm font-bold uppercase tracking-wide text-white']}
+    >
+      <WhatsAppIcon class="size-4" />
+      WhatsApp Martin
+    </a>
+  </nav>
+</div>

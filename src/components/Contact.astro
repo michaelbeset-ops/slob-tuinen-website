@@ -1,0 +1,172 @@
+---
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Phone from '@lucide/astro/icons/phone';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import MapEmbed from './MapEmbed.astro';
+import ContactForm from './ContactForm.astro';
+import { EMAIL, EMAIL_MAILTO, LOCATIONS, PHONE, PHONE_TEL, SERVICES, WHATSAPP_QUOTE, WHATSAPP_URL } from '../data/slob';
+
+const LEGAL = [
+  { label: 'Privacybeleid', href: '/privacybeleid' },
+  { label: 'Cookiebeleid', href: '/cookiebeleid' },
+  { label: 'Algemene voorwaarden', href: '/algemene-voorwaarden' },
+];
+---
+<section id="contact" class="bg-foreground text-white">
+  <div class="mx-auto max-w-[1600px] px-6 py-20 md:px-12 md:py-32">
+    <div class="max-w-2xl">
+      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-forest">Contact</p>
+      <h2 class="text-balance font-black uppercase leading-[0.9] tracking-tighter text-[clamp(2.5rem,6vw,5.5rem)]">
+        Laten we beginnen
+      </h2>
+      <p class="mt-8 max-w-md text-pretty leading-relaxed text-white/70">
+        Een idee, een vraag of een offerte? Laat hiernaast een bericht
+        achter, app of bel Martin direct. U krijgt snel en eerlijk antwoord.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+      <!-- Links: kaart + adres + snelle contactknoppen -->
+      <div class="flex flex-col gap-6">
+        <div class="aspect-square w-full border border-white/15 sm:aspect-[4/3]">
+          <MapEmbed />
+        </div>
+
+        <div class="flex items-center gap-4 border border-white/15 bg-white/5 p-6">
+          <MapPin class="size-6 shrink-0 text-forest" />
+          <span>
+            <span class="block text-xs uppercase tracking-wide text-white/50">Adres</span>
+            <span class="text-lg font-semibold">Recht van Ter Leede 28a, 4143 LP Leerdam</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a
+            href={WHATSAPP_QUOTE}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex flex-1 items-center justify-center gap-3 rounded-none bg-forest px-6 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-forest-dark"
+          >
+            <WhatsAppIcon class="size-5" />
+            WhatsApp
+          </a>
+          <a
+            href={PHONE_TEL}
+            class="inline-flex flex-1 items-center justify-center gap-3 rounded-none border border-white/40 px-6 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-foreground"
+          >
+            <Phone class="size-5" />
+            Bel direct
+          </a>
+        </div>
+      </div>
+
+      <!-- Rechts: telefoon/e-mail + formulier -->
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-px border border-white/15 bg-white/15">
+          <a href={PHONE_TEL} class="group flex items-center gap-4 bg-foreground p-6 transition-colors hover:bg-forest">
+            <Phone class="size-6 shrink-0 text-forest transition-colors group-hover:text-white" />
+            <span>
+              <span class="block text-xs uppercase tracking-wide text-white/50">Telefoon</span>
+              <span class="text-lg font-semibold">{PHONE}</span>
+            </span>
+          </a>
+          <a href={EMAIL_MAILTO} class="group flex items-center gap-4 bg-foreground p-6 transition-colors hover:bg-forest">
+            <Mail class="size-6 shrink-0 text-forest transition-colors group-hover:text-white" />
+            <span>
+              <span class="block text-xs uppercase tracking-wide text-white/50">E-mail</span>
+              <span class="break-all text-lg font-semibold">{EMAIL}</span>
+            </span>
+          </a>
+        </div>
+
+        <div>
+          <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-forest">Stuur een bericht</h3>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-white/15">
+    <div class="mx-auto max-w-[1600px] px-6 py-16 md:px-12">
+      <div class="grid grid-cols-2 gap-10 md:grid-cols-5">
+        <div class="col-span-2 md:col-span-1">
+          <img src="/logo.png" alt="Slob Tuinen logo" class="h-14 w-52 object-contain object-left" />
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+            Vakmanschap van de hoogste plank. Grond, groen &amp; straat in
+            Leerdam en omgeving.
+          </p>
+          <a
+            href="https://www.instagram.com/slob_tuinen/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+            </svg>
+            @slob_tuinen
+          </a>
+        </div>
+
+        <div>
+          <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-forest">Diensten</h3>
+          <ul class="flex flex-col gap-2">
+            {SERVICES.map((s) => (
+              <li><a href={`/diensten/${s.id}`} class="text-sm text-white/60 transition-colors hover:text-white">{s.title}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-forest">Werkgebied</h3>
+          <ul class="flex flex-col gap-2">
+            <li class="text-sm text-white/60">Leerdam</li>
+            {LOCATIONS.map((l) => (
+              <li><a href={`/hovenier/${l.slug}`} class="text-sm text-white/60 transition-colors hover:text-white">{l.name}</a></li>
+            ))}
+            <li class="text-sm text-white/60">Vijfheerenlanden</li>
+            <li class="text-sm text-white/60">Betuwe</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-forest">Contact</h3>
+          <ul class="flex flex-col gap-2 text-sm text-white/60">
+            <li><a href={PHONE_TEL} class="transition-colors hover:text-white">{PHONE}</a></li>
+            <li><a href={EMAIL_MAILTO} class="break-all transition-colors hover:text-white">{EMAIL}</a></li>
+            <li>Recht van Ter Leede 28a</li>
+            <li>4143 LP Leerdam</li>
+            <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/slob_tuinen/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">Instagram</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-forest">Juridisch</h3>
+          <ul class="flex flex-col gap-2">
+            {LEGAL.map((l) => (
+              <li><a href={l.href} class="text-sm text-white/60 transition-colors hover:text-white">{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15">
+      <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-4 px-6 py-8 md:flex-row md:px-12">
+        <span class="text-sm text-white/50">&copy; 2026 Slob Tuinen. Grond, Groen &amp; Straat.</span>
+        <div class="flex flex-col items-center gap-2 sm:flex-row sm:gap-6">
+          <span class="text-sm text-white/50">KvK 97104078</span>
+          <span class="text-sm text-white/50">
+            Designed by{' '}
+            <a href="https://sitefront.nl" target="_blank" rel="noopener noreferrer" class="font-semibold text-white/70 transition-colors hover:text-white">Sitefront</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>

@@ -1,0 +1,29 @@
+---
+// Minimaal contactformulier. De site is statisch zonder backend, dus het
+// formulier opent de mailclient van de bezoeker met een vooringevuld bericht.
+import Send from '@lucide/astro/icons/send';
+import { EMAIL } from '../data/slob';
+const fieldClass =
+  'w-full rounded-none border border-white/20 bg-white/5 px-4 py-3.5 text-white placeholder:text-white/40 outline-none transition-colors focus:border-forest focus:bg-white/10';
+---
+<form data-contact-form data-email={EMAIL} class="flex flex-col gap-4">
+  <div>
+    <label for="contact-naam" class="mb-2 block text-xs font-semibold uppercase tracking-wide text-white/50">Naam</label>
+    <input id="contact-naam" name="naam" type="text" required autocomplete="name" placeholder="Uw naam" class={fieldClass} />
+  </div>
+  <div>
+    <label for="contact-email" class="mb-2 block text-xs font-semibold uppercase tracking-wide text-white/50">E-mailadres</label>
+    <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="naam@voorbeeld.nl" class={fieldClass} />
+  </div>
+  <div>
+    <label for="contact-bericht" class="mb-2 block text-xs font-semibold uppercase tracking-wide text-white/50">Bericht</label>
+    <textarea id="contact-bericht" name="bericht" required rows="4" placeholder="Wat kunnen we voor u doen?" class={`${fieldClass} resize-y`}></textarea>
+  </div>
+  <button
+    type="submit"
+    class="mt-1 inline-flex items-center justify-center gap-3 rounded-none bg-forest px-8 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-forest-dark"
+  >
+    <Send class="size-4" />
+    Verstuur bericht
+  </button>
+</form>

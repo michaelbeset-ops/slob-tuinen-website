@@ -1,0 +1,834 @@
+{
+ "/images/hero-voortuin-sfeer.webp": {
+  "width": 1920,
+  "height": 1440,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/hero-voortuin.webp": {
+  "width": 1600,
+  "height": 2133,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/martin-slob.webp": {
+  "width": 1024,
+  "height": 1024,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-betonvloer-arkel-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-betonvloer-arkel-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-betonvloer-arkel-3.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-betonvloer-arkel-4.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-dalem-1.webp": {
+  "width": 1400,
+  "height": 1050,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-dalem-2.webp": {
+  "width": 1400,
+  "height": 1050,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-dalem-3.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-dalem2-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-dalem2-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-dalem2-3.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-flagstones-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-gorinchem-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-gorinchem-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-gorinchem-3-hero.webp": {
+  "width": 1000,
+  "height": 750,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-gorinchem-3.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-gorinchem-4.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-gorinchem-5.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-groen-schelluinen-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-groen-schelluinen-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-groen-schelluinen-3.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-groen-schelluinen-4.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-groen-schelluinen-5.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-groen-schelluinen-6.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondverzet-kopje.webp": {
+  "width": 1400,
+  "height": 933,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondverzet-leerdam-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondverzet-leerdam-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondwerk-bleskensgraaf-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondwerk-bleskensgraaf-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondwerk-bleskensgraaf-3.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondwerk-bleskensgraaf-4.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondwerk-proefsleuven-leerdam-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-grondwerk-proefsleuven-leerdam-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-leerdam-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-leerdam-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-leerdam-3.webp": {
+  "width": 1400,
+  "height": 1050,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-leerdam-4.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-3.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-4.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-5.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-6.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-7.webp": {
+  "width": 1600,
+  "height": 1200,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-oprit-asperen-voor.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-plantenbakken-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-plantenbakken-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-dalem-1.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-dalem-2.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-leerdam-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-leerdam-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-leerdam-3.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-leerdam-4.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-schutting-leerdam-5.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-gouda-1.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-gouda-2.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-gouda-3.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-gouda-4.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-10.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-3.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-4.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-5.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-6.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-7.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-8.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-groot-ammers-9.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-leerdam-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-leerdam-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-lexmond-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-lexmond-2.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-lexmond-3.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-straatwerk-nieuwegein-1.webp": {
+  "width": 1400,
+  "height": 1867,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-tuinaanleg-dussen-1.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-tuinaanleg-dussen-2.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-tuinaanleg-dussen-3.webp": {
+  "width": 1100,
+  "height": 825,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-tuinaanleg-vianen-1.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-tuinaanleg-vianen-2.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-leerdam-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-leerdam-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-leerdam-3.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-leerdam-4.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-leerdam-5.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-maarssen-1.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-maarssen-2.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/project-vlonder-maarssen-3.webp": {
+  "width": 1200,
+  "height": 1600,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-beschoeiing.webp": {
+  "width": 1024,
+  "height": 1024,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-groenvoorziening.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-grondverzet-work.webp": {
+  "width": 1400,
+  "height": 1400,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-grondverzet.webp": {
+  "width": 1024,
+  "height": 1024,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-grondwerk.webp": {
+  "width": 1024,
+  "height": 1024,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-straatwerk-work-1.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-straatwerk-work-2.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-straatwerk-work-3.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-straatwerk.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/service-tuinaanleg.webp": {
+  "width": 1100,
+  "height": 1467,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/team-groepsfoto.webp": {
+  "width": 1600,
+  "height": 1306,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/team-jesse.webp": {
+  "width": 1000,
+  "height": 1500,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/team-martin.webp": {
+  "width": 1000,
+  "height": 1510,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/team-rick.webp": {
+  "width": 1000,
+  "height": 1500,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "/images/team-tieme.webp": {
+  "width": 1000,
+  "height": 1500,
+  "variants": [
+   480,
+   800
+  ]
+ }
+}

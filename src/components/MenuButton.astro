@@ -1,0 +1,17 @@
+---
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+interface Props { target: string; class: string; tabindex?: number; aria?: boolean }
+const { target, class: className, tabindex, aria = true } = Astro.props;
+---
+<button
+  type="button"
+  data-menu-open={target}
+  tabindex={tabindex}
+  class={className}
+  aria-label="Open menu"
+  aria-expanded={aria ? 'false' : undefined}
+>
+  <span data-icon-closed class="contents"><Menu class="size-5" /></span>
+  <span data-icon-open class="hidden"><X class="size-5" /></span>
+</button>

@@ -1,0 +1,42 @@
+---
+// Alleen op de homepage: verborgen boven de hero, schuift in zodra de
+// bezoeker voorbij de hero scrolt (zie src/scripts/site.ts).
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import MobileMenu from './MobileMenu.astro';
+import MenuButton from './MenuButton.astro';
+import { NAV_LINKS, WHATSAPP_URL } from '../data/slob';
+---
+<header
+  data-sticky-nav
+  class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-foreground transition-transform duration-300 -translate-y-full"
+  aria-hidden="true"
+>
+  <nav class="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-4 md:px-12">
+    <a href="#top" class="shrink-0" aria-label="Slob Tuinen, naar boven" tabindex="-1">
+      <img src="/logo.png" alt="Slob Tuinen logo" class="h-10 w-48 object-contain object-left md:h-11 md:w-52" />
+    </a>
+
+    <div class="hidden items-center gap-10 lg:flex">
+      {NAV_LINKS.map((link) => (
+        <a href={link.href} tabindex="-1" class="text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white">
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabindex="-1"
+        class="flex items-center gap-2 bg-forest px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-forest-dark sm:px-5 sm:py-3"
+      >
+        <WhatsAppIcon class="size-4" />
+        <span class="hidden sm:inline">WhatsApp</span>
+      </a>
+      <MenuButton target="menu-sticky" tabindex={-1} class="flex size-11 items-center justify-center border border-white/40 text-white lg:hidden" />
+    </div>
+  </nav>
+</header>
+<MobileMenu id="menu-sticky" links={NAV_LINKS} logoClass="h-11 w-52 object-contain object-left" />
