@@ -279,6 +279,14 @@
    800
   ]
  },
+ "/images/project-groot-ammers-1-hero.webp": {
+  "width": 1000,
+  "height": 750,
+  "variants": [
+   480,
+   800
+  ]
+ },
  "/images/project-leerdam-1.webp": {
   "width": 1400,
   "height": 1867,

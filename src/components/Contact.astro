@@ -125,7 +125,7 @@ const LEGAL = [
           <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-forest">Werkgebied</h3>
           <ul class="flex flex-col gap-2">
             <li class="text-sm text-white/60">Leerdam</li>
-            {LOCATIONS.map((l) => (
+            {LOCATIONS.filter((l) => l.opHome !== false).map((l) => (
               <li><a href={`/hovenier/${l.slug}`} class="text-sm text-white/60 transition-colors hover:text-white">{l.name}</a></li>
             ))}
             <li class="text-sm text-white/60">Vijfheerenlanden</li>
