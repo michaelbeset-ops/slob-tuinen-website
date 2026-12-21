@@ -263,6 +263,22 @@ export const SERVICES: Service[] = [
         a: "Een beschoeiing is doorgaans lager en houdt de grond langs de waterkant tegen. Een damwand is hoger en zwaarder en wordt gebruikt bij een grotere kerende hoogte. Wij adviseren wat past bij uw oever en de hoogte die gekeerd moet worden.",
       },
       {
+        q: "Kan ik houten beschoeiing vervangen door kunststof?",
+        a: "Ja. Bij vervangen nemen we de oude houten constructie weg, herstellen we de oever en plaatsen we de nieuwe beschoeiing in het materiaal dat u kiest: hardhout, kunststof (bijvoorbeeld een kunststof damwand) of composiet. Kunststof en composiet zijn onderhoudsvrij en gaan vaak 30 jaar of langer mee.",
+      },
+      {
+        q: "Mijn oever kalft af. Wat kan ik doen?",
+        a: "Een oever die afkalft of verzakt, is meestal een teken dat de beschoeiing het niet meer houdt of dat er nooit een heeft gestaan. We komen kijken en adviseren eerlijk of herstel genoeg is of dat er een nieuwe beschoeiing moet komen.",
+      },
+      {
+        q: "Plaatsen jullie ook beschoeiing voor particulieren?",
+        a: "Ja. We plaatsen beschoeiing langs de sloot of de vijver bij uw huis, en voor bedrijven langs een watergang of een bedrijfsterrein.",
+      },
+      {
+        q: "Heb ik toestemming van het waterschap nodig?",
+        a: "Dat hangt af van de watergang en de plek. Het waterschap legt dat vast in zijn waterschapsverordening; rond Leerdam is dat Waterschap Rivierenland. Vraag het daarom vooraf na bij uw waterschap. Bij de uitvoering houden wij rekening met de regels van het waterschap.",
+      },
+      {
         q: "Wat kost beschoeiing per meter?",
         a: "De prijs per strekkende meter hangt af van het materiaal, de hoogte, de lengte en de bereikbaarheid van de oever. Wij maken graag een vrijblijvende offerte op maat, zodat u vooraf precies weet waar u aan toe bent.",
       },
@@ -1220,6 +1236,8 @@ export type Location = {
   keywords: string[]
   /** Veelgestelde vragen: op de pagina én als FAQ-structured-data. */
   faq: { q: string; a: string }[]
+  /** false = niet in het werkgebied-lijstje op de homepage (Michael: home visueel niet wijzigen). */
+  opHome?: boolean
 }
 
 export const LOCATIONS: Location[] = [
@@ -1310,6 +1328,54 @@ export const LOCATIONS: Location[] = [
       {
         q: "Doen jullie ook werk voor bedrijven?",
         a: "Ja. Naast particuliere tuinen verzorgen we grondwerk, bestrating en groenvoorziening op bedrijventerreinen en bij bedrijfspanden.",
+      },
+    ],
+  },
+  {
+    // dec 2026: zoektermen uit Bleskensgraaf, Molenaarsgraaf en Groot-Ammers ("schutting bleskengraaf",
+    // "grondwerk bleskensgraaf", "grondwerk molenaarsgraaf") komen nu alleen op losse projectpagina's binnen.
+    slug: "molenlanden",
+    name: "Molenlanden",
+    opHome: false,
+    summary:
+      "Hovenier in Molenlanden voor grondwerk, straatwerk, tuinaanleg en groenvoorziening. Slob Tuinen werkt vanuit Leerdam ook in de Alblasserwaard, met opgeleverd werk in Groot-Ammers, Bleskensgraaf, Schelluinen en Arkel.",
+    metaDescription:
+      "Hovenier in Molenlanden voor grondwerk, straatwerk en tuinaanleg. Werk opgeleverd in Groot-Ammers, Bleskensgraaf, Schelluinen en Arkel. Vraag Martin om advies.",
+    paragraphs: [
+      "Molenlanden grenst aan de Vijfheerenlanden, het gebied waar we vanuit Leerdam het meest werken. De dorpen in de Alblasserwaard horen daarom gewoon bij ons werkgebied: van Arkel en Schelluinen tot Bleskensgraaf, Molenaarsgraaf en Groot-Ammers.",
+      "Een deel van ons werk hier begint bij nieuwbouw. In Groot-Ammers bestraatten we het complete erf rond een nieuwe woning, in Bleskensgraaf deden we het grondwerk naast een rij nieuwbouwwoningen. Na de bouw ligt de grond er ongelijk bij, met bouwzand en sporen van het bouwverkeer. Eerst moet de ondergrond op hoogte en goed verdicht zijn, pas daarna komen de bestrating, de schutting of het groen.",
+      "We doen het werk in eigen beheer. Grondwerk, straatwerk, beschoeiing en groen komen van hetzelfde team, met Martin als vast aanspreekpunt. In een polder met veel sloten en kavelranden is dat handig: het grondwerk en de afwerking langs de waterkant sluiten dan vanzelf op elkaar aan.",
+    ],
+    nearby: ["Groot-Ammers", "Bleskensgraaf", "Molenaarsgraaf", "Arkel", "Schelluinen", "Noordeloos", "Hoornaar", "Giessenburg"],
+    heroImage: "/images/project-groot-ammers-1-hero.webp",
+    projectSlugs: [
+      "straatwerk-groot-ammers",
+      "grondwerk-bleskensgraaf",
+      "groenvoorziening-schelluinen",
+      "betonvloer-arkel",
+    ],
+    keywords: [
+      "hovenier Molenlanden",
+      "hovenier Alblasserwaard",
+      "hovenier Bleskensgraaf",
+      "grondwerk Bleskensgraaf",
+      "grondwerk Molenaarsgraaf",
+      "schutting Bleskensgraaf",
+      "straatwerk Groot-Ammers",
+      "bestrating Alblasserwaard",
+    ],
+    faq: [
+      {
+        q: "Werken jullie in de hele Alblasserwaard?",
+        a: "Ja. Molenlanden en de dorpen in de Alblasserwaard horen bij ons werkgebied, naast Leerdam, de Vijfheerenlanden, Gorinchem en de Betuwe.",
+      },
+      {
+        q: "Kunnen jullie het grondwerk bij een nieuwbouwwoning doen?",
+        a: "Dat doen we regelmatig. We graven af, brengen de grond op hoogte en werken het vlak strak af, zodat de bestrating en de beplanting er goed op kunnen. In Bleskensgraaf en Groot-Ammers deden we precies dat.",
+      },
+      {
+        q: "Doen jullie ook alleen de oprit of alleen een schutting?",
+        a: "Dat kan. We leggen complete tuinen aan, maar u kunt ons net zo goed inschakelen voor alleen het straatwerk, alleen de schutting of alleen het grondwerk.",
       },
     ],
   },
