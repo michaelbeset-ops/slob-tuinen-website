@@ -1252,6 +1252,8 @@ export const LOCATIONS: Location[] = [
       "Gorinchem ligt op een kwartier rijden van onze standplaats in Leerdam. Daardoor komen we er vaak: voor een complete tuin, een nieuwe oprit, grondwerk achter de woning of het onderhoud van een bedrijventerrein. Kort op de weg betekent ook dat we makkelijk even langskomen om mee te kijken voordat er iets op papier staat.",
       "In de oudere wijken binnen de vesting werken we vaak op krappe plekken, waar het materieel niet zomaar de tuin in rijdt en de aanvoer via de voordeur of een smalle steeg gaat. In de nieuwbouw rond Hoog Dalem is het andere werk: daar ligt de tuin er bij oplevering kaal en ongelijk bij, en moet er eerst goed grondwerk komen voordat de bestrating en de beplanting erin kunnen.",
       "Wat het ook is, we doen het in eigen beheer. Het grondwerk, de bestrating, de beschoeiing en het groen komen van hetzelfde team, dus u heeft één aanspreekpunt: Martin. Dat scheelt afstemming, en het voorkomt dat het ene werk het andere in de weg zit.",
+      "In Gorinchem legden we een complete achtertuin opnieuw aan. Het terras moest hoger komen te liggen, dus plaatsten we eerst een houten damwand als keerwand. Daarna volgden keramische tegels, een hardhouten trap en paden van waaltjes. In Dalem deden we onder meer een achtertuin met getrommelde klinkers en een hardhouten vlonder rond de bestaande leibomen, een voortuin met olijfbomen en een schutting van hardhout met antraciet palen.",
+      "Ook als de tuin er al ligt, kunt u ons bellen. In Schelluinen snoeiden we hagen en struiken strak in bolvorm, staken we de randen af en maakten we de tuin winterklaar. Het snoeiafval namen we mee.",
     ],
     nearby: ["Dalem", "Hoog Dalem", "Arkel", "Schelluinen", "Hardinxveld", "Spijk"],
     heroImage: "/images/project-gorinchem-3-hero.webp",
@@ -1285,6 +1287,19 @@ export const LOCATIONS: Location[] = [
       {
         q: "Doen jullie ook alleen het straatwerk of alleen de beplanting?",
         a: "Dat kan. We leggen complete tuinen aan, maar u kunt ons net zo goed inschakelen voor alleen de oprit, alleen het grondwerk of alleen het groen.",
+      },
+      {
+        // dec 2026: "groenonderhoud gorinchem", "schutting plaatsen gorinchem" en "tuinarchitect gorinchem" komen hier binnen.
+        q: "Doen jullie ook groenonderhoud in Gorinchem?",
+        a: "Ja, voor particulieren en bedrijven. We snoeien, knippen en schoffelen en houden het groen op peil. In Schelluinen, vlak bij Gorinchem, snoeiden we hagen en struiken in vorm en maakten we de tuin winterklaar.",
+      },
+      {
+        q: "Kunnen jullie een schutting plaatsen in Gorinchem?",
+        a: "Ja. In Dalem plaatsten we een hardhouten schutting met antraciet palen, waterpas en op maat. In Leerdam vervingen we een oude schutting vol klimop en voerden we het puin af. De schutting kan los of samen met de rest van de tuin.",
+      },
+      {
+        q: "Heb ik een tuinarchitect nodig of denken jullie mee over het ontwerp?",
+        a: "We denken mee. We komen langs, luisteren naar uw wensen en bespreken de indeling en de materialen. Daarna voeren we het werk zelf uit. Heeft u al een tekening, laat die dan zien als we langskomen.",
       },
     ],
   },
